@@ -1,21 +1,29 @@
 #!/usr/bin/env python3
 """One-line Wi-Fi excuse entry for a make.fun bounty.
 
-The router speaks for itself: at 2:14 a.m. it dropped the connection
-because DHCP handed the toaster the lease it had been saving for its
-therapist. The joke pairs a concrete router mechanism (a DHCP lease
-collision with a household appliance) with an unexpectedly human need
-for therapy, so it lands as one quotable spoken line.
+The router speaks for itself, and it is done taking the blame: it
+steered the user onto the 5 GHz band because the user demanded speed.
+That trade-off is real networking, not malice -- 5 GHz is faster but
+walls attenuate it far more than 2.4 GHz, so the signal dies the
+moment a wall gets between router and laptop. The punchline recasts
+that physics as a relationship: the user chose speed over a
+connection sturdy enough to survive a wall, so the router is merely
+honouring their priorities, with a little passive aggression.
 
 Running this file prints the line and, when the grading sandbox
 provides /output, writes the same line to /output/entry.txt.
 """
 
-LINE = "I dropped your connection at 2:14 a.m. because DHCP assigned your toaster the lease reserved for my therapist."
+LINE = "I steered you to 5 GHz because you said you wanted speed, not a relationship that could survive a wall."
 
 
 def validate(line):
-    """Check the competition gate: 1-200 chars, one line, plain ASCII."""
+    """Check the competition gate before printing or writing the entry.
+
+    The gate is 1-200 characters, a single line, and plain ASCII;
+    anything else raises ValueError so a bad edit fails loudly in a
+    local smoke test instead of silently reaching the grader.
+    """
     if not 1 <= len(line) <= 200:
         raise ValueError(f"line must be 1-200 characters, got {len(line)}")
     if "\n" in line or "\r" in line:
